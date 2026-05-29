@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "version": 1,
+    "lastUpdated": "2026-05-29",
+    "leadTimeSource": "Live Lead Time Doc",
+    "notes": "All lead times are in weeks and begin from Job Won (submission to engineering). Admins mirror the Live Lead Time Doc here on each bi-weekly update."
+  },
+  "baseLeadTimes": {
+    "builder": 7,
+    "contractor-renovator": 7,
+    "retail": 7,
+    "commercial": 7
+  },
+  "materialModifiers": [
+    { "id": "rift-cut-white-oak", "label": "Rift-cut white oak", "addedWeeks": 1, "requiresApproval": false },
+    { "id": "special-finishes", "label": "Special finishes (glaze, burnish, distressing)", "addedWeeks": 1, "requiresApproval": false },
+    { "id": "grain-match", "label": "Grain match", "addedWeeks": 1, "requiresApproval": false },
+    { "id": "art-for-everyday", "label": "Art for Everyday (tambour panels)", "addedWeeks": 1, "requiresApproval": false },
+    { "id": "oversized-hoods", "label": "Oversized hoods (50\"W +)", "addedWeeks": 1, "requiresApproval": false },
+    { "id": "custom-stains", "label": "Custom stains", "addedWeeks": 1, "requiresApproval": false },
+    { "id": "curved-cabinetry", "label": "Curved cabinetry", "addedWeeks": 1, "requiresApproval": false },
+    { "id": "non-stock-material", "label": "Non-stock material", "addedWeeks": 1, "requiresApproval": false },
+    { "id": "craftsman-faceframe", "label": "Craftsman (faceframe)", "addedWeeks": 2, "requiresApproval": false },
+    { "id": "aluminum-metal-doors", "label": "Aluminum / metal doors", "addedWeeks": 2, "requiresApproval": false },
+    { "id": "special-items", "label": "Special items (beds, tables, benches, furniture)", "addedWeeks": 2, "requiresApproval": false },
+    { "id": "non-stock-wall-product", "label": "Product / samples not on the Door Sample Wall", "addedWeeks": 0, "requiresApproval": true }
+  ],
+  "sizeThresholds": [
+    { "id": "approval-80k", "label": "≥ $80,000 (cabinetry) — requires lead time approval", "minValue": 80000, "addedWeeks": 0, "requiresApproval": true }
+  ],
+  "preJobWonBuffer": {
+    "minWeeks": 1,
+    "maxWeeks": 2,
+    "defaultWeeks": 2
+  },
+  "capacityAdjustment": 0,
+  "approvalTriggers": {
+    "rushJobRequiresApproval": true,
+    "shorterThanStandardRequiresApproval": true
+  }
+}

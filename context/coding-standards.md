@@ -17,7 +17,11 @@ Critical domain types live in `src/types/` and should be the single source of tr
 
 ```ts
 // src/types/project.ts
-export type ProjectType = "renovation" | "new-build" | "retail" | "commercial";
+export type ProjectType =
+  | "builder"
+  | "contractor-renovator"
+  | "retail"
+  | "commercial";
 
 export interface ProjectInput {
   name: string;
@@ -29,9 +33,16 @@ export interface ProjectInput {
 }
 
 // src/types/config.ts
+export interface MaterialModifier {
+  id: SpecialMaterial;
+  label: string;
+  addedWeeks: number;
+  requiresApproval: boolean;
+}
+
 export interface SchedulingConfig {
   baseLeadTimes: Record<ProjectType, number>; // in weeks
-  materialModifiers: Record<SpecialMaterial, number>;
+  materialModifiers: MaterialModifier[];
   sizeThresholds: SizeThreshold[];
   capacityAdjustment: number;
 }

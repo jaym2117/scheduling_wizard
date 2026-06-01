@@ -2,34 +2,33 @@
 
 <!-- Feature Name -->
 
-Project Details screen — first wizard step where the designer enters the primary project data.
+Materials screen — second wizard step where the designer selects special materials that add lead time to the project.
 
-Spec: @context/features/scheduling-wizard-project-details-spec.md
+Spec: @context/features/scheduling-wizard-materials-spec.md
 
 ## Status
 
 <!-- Not Started|In Progress|Completed -->
 
-Completed
+In Progress
 
 ## Goals
 
 <!-- Goals & requirements -->
 
-- Build the Project Details screen (wizard step 1) per the spec and `scheduling-wizard-project-details-ui.JPG`.
-- Fields (all mandatory): Project Name (text), Project Size ($), Project Type (select), Contract Sign Date (date).
-- Block advancing to the next step until every field is filled in.
-- When Project Size ≥ $80,000, show a "lead time approval required" warning.
-- Persistent bottom summary bar carried forward to every wizard screen (project name, type, materials count, current estimate).
-- 4-step progress indicator at top: Project Details · Materials · Timeline · Results.
+- Build the Materials screen (wizard step 2) per the spec and `scheduling-wizard-materials-ui.JPG`.
+- Dynamically render the material options from `config.json` `materialModifiers`.
+- Selecting a material adds its `addedWeeks` to the running lead-time estimate.
+- Selected materials should be visually highlighted so the designer can see what's chosen.
+- The persistent bottom summary bar must continue to display and update "Materials: N selected" and the current estimate.
 
 ## Notes
 
 <!-- Any extra notes -->
 
-- Project Type options come from `config.json` `baseLeadTimes` segments (`builder`, `contractor-renovator`, `retail`, `commercial`).
-- The $80K threshold value lives in `config.json` (`sizeThresholds`) — read it rather than hard-coding.
-- Site Measure Date is **not** on this screen; per the screenshot it belongs to a later step (Timeline). Confirm placement.
+- Multi-select behavior — designers can pick zero or more materials.
+- Materials flagged `requiresApproval` should surface an approval indicator (consistent with the $80K approval pattern from step 1).
+- Reuse the existing wizard shell (header + cog, 4-step indicator, persistent summary bar) from the Project Details screen.
 
 ## History
 

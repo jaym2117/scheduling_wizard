@@ -7,6 +7,7 @@ import { useWizardState } from "@/hooks/useWizardState";
 import type { SchedulingConfig } from "@/types/config";
 import { PROJECT_TYPE_LABELS } from "@/types/project";
 
+import { MaterialsStep } from "./MaterialsStep";
 import {
   ProjectDetailsStep,
   isProjectDetailsValid,
@@ -57,6 +58,12 @@ export function WizardShell({ config }: WizardShellProps) {
           data={wizard.data}
           setField={wizard.setField}
           showErrors={attemptedAdvance}
+          config={config}
+        />
+      ) : wizard.step.id === "materials" ? (
+        <MaterialsStep
+          data={wizard.data}
+          setField={wizard.setField}
           config={config}
         />
       ) : (

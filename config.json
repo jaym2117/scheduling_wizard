@@ -12,21 +12,99 @@
     "commercial": 7
   },
   "materialModifiers": [
-    { "id": "rift-cut-white-oak", "label": "Rift-cut white oak", "addedWeeks": 1, "requiresApproval": false },
-    { "id": "special-finishes", "label": "Special finishes (glaze, burnish, distressing)", "addedWeeks": 1, "requiresApproval": false },
-    { "id": "grain-match", "label": "Grain match", "addedWeeks": 1, "requiresApproval": false },
-    { "id": "art-for-everyday", "label": "Art for Everyday (tambour panels)", "addedWeeks": 1, "requiresApproval": false },
-    { "id": "oversized-hoods", "label": "Oversized hoods (50\"W +)", "addedWeeks": 1, "requiresApproval": false },
-    { "id": "custom-stains", "label": "Custom stains", "addedWeeks": 1, "requiresApproval": false },
-    { "id": "curved-cabinetry", "label": "Curved cabinetry", "addedWeeks": 1, "requiresApproval": false },
-    { "id": "non-stock-material", "label": "Non-stock material", "addedWeeks": 1, "requiresApproval": false },
-    { "id": "craftsman-faceframe", "label": "Craftsman (faceframe)", "addedWeeks": 2, "requiresApproval": false },
-    { "id": "aluminum-metal-doors", "label": "Aluminum / metal doors", "addedWeeks": 2, "requiresApproval": false },
-    { "id": "special-items", "label": "Special items (beds, tables, benches, furniture)", "addedWeeks": 2, "requiresApproval": false },
-    { "id": "non-stock-wall-product", "label": "Product / samples not on the Door Sample Wall", "addedWeeks": 0, "requiresApproval": true }
+    {
+      "id": "rift-cut-white-oak",
+      "label": "Rift-cut White Oak",
+      "description": "Premium grain pattern",
+      "addedWeeks": 1,
+      "requiresApproval": false
+    },
+    {
+      "id": "special-finishes",
+      "label": "Special Finishes",
+      "description": "Glaze, burnish, or distressing",
+      "addedWeeks": 1,
+      "requiresApproval": false
+    },
+    {
+      "id": "grain-match",
+      "label": "Grain Match",
+      "description": "Continuous grain across panels",
+      "addedWeeks": 1,
+      "requiresApproval": false
+    },
+    {
+      "id": "art-for-everyday",
+      "label": "Art for Everyday",
+      "description": "Tambour panels",
+      "addedWeeks": 1,
+      "requiresApproval": false
+    },
+    {
+      "id": "oversized-hoods",
+      "label": "Oversized Hoods",
+      "description": "50\" width or larger",
+      "addedWeeks": 1,
+      "requiresApproval": false
+    },
+    {
+      "id": "custom-stains",
+      "label": "Custom Stains",
+      "description": "Non-standard finish colors",
+      "addedWeeks": 1,
+      "requiresApproval": false
+    },
+    {
+      "id": "curved-cabinetry",
+      "label": "Curved Cabinetry",
+      "description": "Radius or curved elements",
+      "addedWeeks": 1,
+      "requiresApproval": false
+    },
+    {
+      "id": "non-stock-material",
+      "label": "Non-Stock Material",
+      "description": "Materials not in standard inventory",
+      "addedWeeks": 1,
+      "requiresApproval": false
+    },
+    {
+      "id": "craftsman-faceframe",
+      "label": "Craftsman (Faceframe)",
+      "description": "Traditional faceframe construction",
+      "addedWeeks": 2,
+      "requiresApproval": false
+    },
+    {
+      "id": "aluminum-metal-doors",
+      "label": "Aluminum / Metal Doors",
+      "description": "Metal frame or panel doors",
+      "addedWeeks": 2,
+      "requiresApproval": false
+    },
+    {
+      "id": "special-items",
+      "label": "Special Items",
+      "description": "Beds, tables, benches, furniture",
+      "addedWeeks": 2,
+      "requiresApproval": false
+    },
+    {
+      "id": "non-stock-wall-product",
+      "label": "Not on Door Sample Wall",
+      "description": "Products/samples not displayed",
+      "addedWeeks": 0,
+      "requiresApproval": true
+    }
   ],
   "sizeThresholds": [
-    { "id": "approval-80k", "label": "≥ $80,000 (cabinetry) — requires lead time approval", "minValue": 80000, "addedWeeks": 0, "requiresApproval": true }
+    {
+      "id": "approval-80k",
+      "label": "≥ $80,000 (cabinetry) — requires lead time approval",
+      "minValue": 80000,
+      "addedWeeks": 0,
+      "requiresApproval": true
+    }
   ],
   "preJobWonBuffer": {
     "minWeeks": 1,

@@ -3,6 +3,7 @@ import type { ProjectType, SpecialMaterial } from "./project";
 export interface MaterialModifier {
   id: SpecialMaterial;
   label: string;
+  description: string;
   addedWeeks: number;
   requiresApproval: boolean;
 }

@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+
 export default function Page() {
-  return <h1>Scheduling Wizard</h1>;
+  redirect("/wizard");
 }

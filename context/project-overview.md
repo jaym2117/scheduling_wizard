@@ -41,10 +41,10 @@ flowchart LR
 
 ## 🧑‍💻 Users
 
-| Persona      | Needs                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------- |
+| Persona         | Needs                                                                                          |
+| --------------- | ---------------------------------------------------------------------------------------------- |
 | 🎨 **Designer** | Everyday end user. Needs a fast, intuitive way to generate install date estimates per project. |
-| ⚙️ **Admin**    | Maintains base lead times and material/modifier values via the in-app config editor.        |
+| ⚙️ **Admin**    | Maintains base lead times and material/modifier values via the in-app config editor.           |
 
 ---
 
@@ -52,14 +52,14 @@ flowchart LR
 
 The wizard collects the following before applying its calculation logic:
 
-| Field             | Type        | Notes                                              |
-| ----------------- | ----------- | -------------------------------------------------- |
-| Project Name      | Text        | Free-form identifier                               |
-| Project Size      | Currency ($)| Drives size-based modifier                         |
-| Contract Sign Date| Date        | Anchor for downstream timeline                     |
-| Site Measure Date | Date        | Used in lead time calculation                      |
-| Project Type      | Select      | Renovation · New Build · Retail · Commercial       |
-| Special Materials | Multi-select| Triggers additional lead-time modifiers            |
+| Field              | Type         | Notes                                        |
+| ------------------ | ------------ | -------------------------------------------- |
+| Project Name       | Text         | Free-form identifier                         |
+| Project Size       | Currency ($) | Drives size-based modifier                   |
+| Contract Sign Date | Date         | Anchor for downstream timeline               |
+| Site Measure Date  | Date         | Used in lead time calculation                |
+| Project Type       | Select       | Renovation · New Build · Retail · Commercial |
+| Special Materials  | Multi-select | Triggers additional lead-time modifiers      |
 
 ---
 
@@ -92,23 +92,32 @@ Admin UI access follows the **standard cog icon in the corner** convention, with
 
 ## 🧱 Tech Stack
 
-| Category    | Choice                                                                                    |
-| ----------- | ----------------------------------------------------------------------------------------- |
-| Framework   | **[Next.js](https://nextjs.org/)** (React 19)                                             |
-| Language    | **[TypeScript](https://www.typescriptlang.org/)**                                         |
-| Auth        | **[NextAuth v5](https://authjs.dev/)** — email + Gmail providers                          |
-| Config Store| `config.json` (admin-editable in-app)                                                     |
+| Category     | Choice                                                           |
+| ------------ | ---------------------------------------------------------------- |
+| Framework    | **[Next.js](https://nextjs.org/)** (React 19)                    |
+| Language     | **[TypeScript](https://www.typescriptlang.org/)**                |
+| Auth         | **[NextAuth v5](https://authjs.dev/)** — email + Gmail providers |
+| Config Store | `config.json` (admin-editable in-app)                            |
 
 ---
 
 ## 🎨 UI / UX Principles
 
-- 🌙 **Dark mode first** — designers prefer it, easier on the eyes
+- ☀️ **Light + cream design** — matches the company website aesthetic
 - ✨ **Minimal, refined aesthetic** — clean lines, generous spacing
 - 🚫 **No drop shadows** (per standing convention)
 - 🎨 **Consistent background color** across all screens
 - ⚙️ **Cog icon for admin settings** in the corner
 - 🔙 Login and admin settings screens both navigate back to **Main**
+
+### Screenshots
+
+Refer to the screenshots below for the wizard UI. It does not have to be exact, use it as a reference.
+
+- @context/screenshots/scheduling-wizard-project-details-ui.JPG
+- @context/screenshots/scheduling-wizard-materials-ui.JPG
+- @context/screenshots/scheduling-wizard-timeline-ui.JPG
+- @context/screenshots/scheduling-wizard-results-ui.JPG
 
 ### Result Card Layout
 

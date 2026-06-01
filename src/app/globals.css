@@ -1,1 +1,28 @@
 @import "tailwindcss";
+
+@theme {
+  /* Light + cream — matches the company website, consistent across every screen */
+  --color-background: oklch(0.97 0.006 80);
+  --color-surface: oklch(0.995 0.003 80);
+  --color-surface-2: oklch(0.955 0.005 80);
+  --color-border: oklch(0.89 0.006 80);
+  --color-foreground: oklch(0.27 0.012 70);
+  --color-muted: oklch(0.55 0.012 70);
+
+  /* Gold/tan brand accent */
+  --color-primary: oklch(0.78 0.09 80);
+  --color-primary-foreground: oklch(0.27 0.02 70);
+
+  /* Approval / caution (readable amber on light) */
+  --color-warning: oklch(0.52 0.12 65);
+
+  --color-danger: oklch(0.55 0.2 25);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  font-family: var(--font-sans);
+}

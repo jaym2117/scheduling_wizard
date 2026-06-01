@@ -103,9 +103,9 @@ The wizard itself is **highly interactive** (multi-step state, dynamic question 
 @import "tailwindcss";
 
 @theme {
-  --color-primary: oklch(50% 0.2 250);
-  --color-background: oklch(15% 0 0); /* dark mode first */
-  --color-surface: oklch(20% 0 0); /* consistent across all screens */
+  --color-primary: oklch(0.78 0.09 80); /* gold/tan brand accent */
+  --color-background: oklch(0.97 0.006 80); /* light + cream, matches company site */
+  --color-surface: oklch(0.995 0.003 80); /* white cards, consistent across all screens */
 }
 ```
 
@@ -165,7 +165,7 @@ src/
 - 🎨 **Tailwind CSS** for all styling
 - 🧩 Use **[shadcn/ui](https://ui.shadcn.com/)** components where applicable
 - 🚫 No inline styles
-- 🌙 **Dark mode first**, light mode as option
+- ☀️ **Light + cream design first** — match the company website aesthetic (cream/off-white background, white cards, gold/tan accent)
 
 ### Project UI Conventions
 

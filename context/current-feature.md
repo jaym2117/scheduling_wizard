@@ -10,7 +10,7 @@ Spec: @context/features/scheduling-wizard-results-spec.md
 
 <!-- Not Started|In Progress|Completed -->
 
-In Progress
+Completed
 
 ## Goals
 
@@ -44,3 +44,4 @@ In Progress
 - Switched app design to light + cream with gold/tan accent; updated coding-standards.md and project-overview.md from the former dark-mode-first convention
 - Built Materials wizard screen (step 2): 2-column card grid rendered dynamically from `config.json` materialModifiers, toggle-to-select with gold/tan highlight, per-card description + added-weeks badge + approval pill, live "added time" header and running estimate via the persistent summary bar; added `description` field to MaterialModifier and refined labels to match the screenshot — on branch `feature/materials`, merged to `main`
 - Built Timeline wizard screen (step 3): single-select Pre-Job Won buffer cards rendered from `config.json` `preJobWonBuffer.options` (extended schema with `options[]` of `{ weeks, label, description }`, dropped unused `minWeeks`/`maxWeeks`), cream-bg + thicker primary border highlight, Rush Job toggle, and "What happens after Job Won?" info panel; buffer feeds into `previewLeadTimeWeeks` so the running estimate reflects the chosen buffer — on branch `feature/timeline`, merged to `main`
+- Built Results wizard screen (step 4): Job Folder Summary header, three breakdown cards (Base / Materials / Pre-Job Won Buffer), three date cards (Contract Sign / Handoff / Estimated Install with the Handoff card highlighted), and a Total Lead Time card with breakdown text; added `calculateInstallDate` to `src/lib/calculation.ts` returning the full breakdown + approval reasons (size threshold, material `requiresApproval`, rush job); removed `capacityAdjustment` from the schema/calc per spec (folded into base lead times); added Start Over (wizard reset), Copy Summary (clipboard), and Export PDF (dynamic-import `html2canvas-pro` + `jspdf`, captures only the results section) action buttons — on branch `feature/results`, merged to `main`

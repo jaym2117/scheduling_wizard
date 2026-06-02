@@ -2,33 +2,33 @@
 
 <!-- Feature Name -->
 
-Timeline screen — third wizard step where the designer selects the pre-Job-Won sales-process buffer (site measure + job check time) to add to the estimate.
+Results screen — final wizard step that surfaces the estimated install date, supporting breakdown cards, and a PDF export of the results.
 
-Spec: @context/features/scheduling-wizard-timeline-ui.md
+Spec: @context/features/scheduling-wizard-results-spec.md
 
 ## Status
 
 <!-- Not Started|In Progress|Completed -->
 
-Completed
+In Progress
 
 ## Goals
 
 <!-- Goals & requirements -->
 
-- Build the Timeline screen (wizard step 3) per the spec and `scheduling-wizard-timeline-ui.JPG`.
-- Dynamically render buffer options from `config.json` `preJobWonBuffer`.
-- Single-select cards (like the Materials cards) with the chosen option highlighted in the gold/tan brand color.
-- Selected buffer feeds into the running lead-time estimate via `previewLeadTimeWeeks`.
-- Persistent bottom summary bar continues to update with the current estimate.
+- Build the Results screen (wizard step 4) per the spec and `scheduling-wizard-results-ui.JPG`.
+- Surface the estimated install date plus the supporting result cards (per `project-overview.md`: three top cards in a grid, total lead time emphasized below, plus an equal-size card for added capacity weeks).
+- Add a functional "Export to PDF" button that produces a clean PDF containing only the results section — no nav header, step indicator, or footer buttons.
+- Fold the existing `capacityAdjustment` into base lead times so it is no longer a separate calculation input (per spec: "capacity adjustment is no longer needed and we will set that as a part of the base lead time").
 
 ## Notes
 
 <!-- Any extra notes -->
 
-- `preJobWonBuffer` currently exposes `minWeeks`, `maxWeeks`, and `defaultWeeks` — confirm whether to render those three as fixed card options or extend the schema to a `bufferOptions[]` array (closer to how `materialModifiers` works).
-- Reuse the existing wizard shell (header + cog, 4-step indicator, persistent summary bar) and card visual treatment from `MaterialsStep`.
-- Default the selection to `preJobWonBuffer.defaultWeeks` on first load so the running estimate stays accurate before the user interacts.
+- The full install-date calculation lives outside `src/lib/calculation.ts` today (only `previewLeadTimeWeeks` exists). This step needs a real `calculateInstallDate` that returns a `Date` plus the per-component breakdown for the result cards.
+- Surface approval triggers on the results: ≥ $80K size threshold, any selected modifier with `requiresApproval`, and `rushJob === true`.
+- Pick a PDF approach: render-the-DOM (`html2canvas` + `jsPDF`) is quickest for matching the on-screen design; `@react-pdf/renderer` gives a cleaner native PDF but is a parallel layout to maintain. Confirm preference before adding the dep.
+- Remove `capacityAdjustment` from `SchedulingConfig` + `previewLeadTimeWeeks` once base lead times absorb it.
 
 ## History
 

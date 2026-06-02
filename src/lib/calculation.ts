@@ -4,6 +4,7 @@ import type { ProjectType, SpecialMaterial } from "@/types/project";
 export interface LeadTimePreviewInput {
   projectType?: ProjectType;
   specialMaterials?: SpecialMaterial[];
+  bufferWeeks?: number | null;
 }
 
 function baseWeeksFor(
@@ -38,11 +39,8 @@ export function previewLeadTimeWeeks(
 ): number {
   const base = baseWeeksFor(config, input.projectType);
   const materials = materialWeeksFor(config, input.specialMaterials ?? []);
-  const weeks =
-    base +
-    materials +
-    config.preJobWonBuffer.defaultWeeks +
-    config.capacityAdjustment;
+  const buffer = input.bufferWeeks ?? config.preJobWonBuffer.defaultWeeks;
+  const weeks = base + materials + buffer + config.capacityAdjustment;
   return Math.max(0, weeks);
 }
 

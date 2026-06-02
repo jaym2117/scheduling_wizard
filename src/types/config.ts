@@ -16,10 +16,15 @@ export interface SizeThreshold {
   requiresApproval: boolean;
 }
 
+export interface PreJobWonBufferOption {
+  weeks: number;
+  label: string;
+  description: string;
+}
+
 export interface PreJobWonBuffer {
-  minWeeks: number;
-  maxWeeks: number;
   defaultWeeks: number;
+  options: PreJobWonBufferOption[];
 }
 
 export interface ApprovalTriggers {

@@ -2,33 +2,40 @@
 
 <!-- Feature Name -->
 
-Results screen — final wizard step that surfaces the estimated install date, supporting breakdown cards, and a PDF export of the results.
+Admin page — password-protected editor for every dynamic value in `config.json`, with the ability to add new materials and save back to disk.
 
-Spec: @context/features/scheduling-wizard-results-spec.md
+Spec: @context/features/scheduling-wizard-admin-spec.md
 
 ## Status
 
 <!-- Not Started|In Progress|Completed -->
 
-Completed
+In Progress
 
 ## Goals
 
 <!-- Goals & requirements -->
 
-- Build the Results screen (wizard step 4) per the spec and `scheduling-wizard-results-ui.JPG`.
-- Surface the estimated install date plus the supporting result cards (per `project-overview.md`: three top cards in a grid, total lead time emphasized below, plus an equal-size card for added capacity weeks).
-- Add a functional "Export to PDF" button that produces a clean PDF containing only the results section — no nav header, step indicator, or footer buttons.
-- Fold the existing `capacityAdjustment` into base lead times so it is no longer a separate calculation input (per spec: "capacity adjustment is no longer needed and we will set that as a part of the base lead time").
+- Build a `/admin` page styled to match the wizard (light + cream, gold/tan accent, no drop shadows).
+- Gate access behind a password (no public mockup — keep the gate simple).
+- Editable sections covering every dynamic field in `config.json`:
+  - `baseLeadTimes` per project segment (builder, contractor-renovator, retail, commercial)
+  - `materialModifiers` (edit existing rows + add new with id/label/description/addedWeeks/requiresApproval)
+  - `sizeThresholds` (label, minValue, requiresApproval)
+  - `preJobWonBuffer` (defaultWeeks + options list)
+  - `approvalTriggers` (boolean flags)
+- "Save" button writes the edited config back to `config.json` via a Server Action and bumps `meta.lastUpdated` + `meta.version`.
+- Wire the existing cog icon in `WizardHeader` to navigate to `/admin`; admin page provides a "Back to wizard" link to return to Main.
 
 ## Notes
 
 <!-- Any extra notes -->
 
-- The full install-date calculation lives outside `src/lib/calculation.ts` today (only `previewLeadTimeWeeks` exists). This step needs a real `calculateInstallDate` that returns a `Date` plus the per-component breakdown for the result cards.
-- Surface approval triggers on the results: ≥ $80K size threshold, any selected modifier with `requiresApproval`, and `rushJob === true`.
-- Pick a PDF approach: render-the-DOM (`html2canvas` + `jsPDF`) is quickest for matching the on-screen design; `@react-pdf/renderer` gives a cleaner native PDF but is a parallel layout to maintain. Confirm preference before adding the dep.
-- Remove `capacityAdjustment` from `SchedulingConfig` + `previewLeadTimeWeeks` once base lead times absorb it.
+- **Auth approach to confirm before coding**: simplest is a single shared password stored in `ADMIN_PASSWORD` env var, checked by a Server Action that sets an HTTP-only cookie (works locally + in prod, no DB). The project-overview.md tech stack mentions NextAuth v5 (email + Gmail) but no auth is wired today — full NextAuth is overkill for a single admin gate. Recommend the env-var-password approach unless user wants full NextAuth.
+- File writes must run server-side only — use a Server Action (`src/actions/config.ts`) that reads the request, validates the payload, writes `config.json` atomically (write to temp file + rename), and revalidates the wizard route.
+- Validation rules: weeks ≥ 0, project sizes > 0, material `id` must be unique kebab-case, drop empty rows on save.
+- Concurrent-edit risk is low (single admin) — no need for optimistic locking; just write-last-wins with a clear "saved at" timestamp shown after save.
+- Match the wizard's card visual language (cream + 2px primary border for active/selected sections) — see [[selected-card-style]].
 
 ## History
 

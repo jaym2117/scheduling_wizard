@@ -21,6 +21,8 @@ export interface WizardData {
   projectType: ProjectType | "";
   contractSignDate: string; // yyyy-mm-dd
   specialMaterials: SpecialMaterial[];
+  bufferWeeks: number | null;
+  rushJob: boolean;
 }
 
 const INITIAL_DATA: WizardData = {
@@ -29,6 +31,8 @@ const INITIAL_DATA: WizardData = {
   projectType: "",
   contractSignDate: "",
   specialMaterials: [],
+  bufferWeeks: null,
+  rushJob: false,
 };
 
 export function useWizardState() {

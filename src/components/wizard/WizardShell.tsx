@@ -14,6 +14,7 @@ import {
 } from "./ProjectDetailsStep";
 import { StepIndicator } from "./StepIndicator";
 import { SummaryBar } from "./SummaryBar";
+import { TimelineStep } from "./TimelineStep";
 
 interface WizardShellProps {
   config: SchedulingConfig;
@@ -45,6 +46,7 @@ export function WizardShell({ config }: WizardShellProps) {
   const estimateWeeks = previewLeadTimeWeeks(config, {
     projectType: wizard.data.projectType || undefined,
     specialMaterials: wizard.data.specialMaterials,
+    bufferWeeks: wizard.data.bufferWeeks,
   });
 
   return (
@@ -62,6 +64,12 @@ export function WizardShell({ config }: WizardShellProps) {
         />
       ) : wizard.step.id === "materials" ? (
         <MaterialsStep
+          data={wizard.data}
+          setField={wizard.setField}
+          config={config}
+        />
+      ) : wizard.step.id === "timeline" ? (
+        <TimelineStep
           data={wizard.data}
           setField={wizard.setField}
           config={config}

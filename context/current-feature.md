@@ -2,33 +2,33 @@
 
 <!-- Feature Name -->
 
-Materials screen — second wizard step where the designer selects special materials that add lead time to the project.
+Timeline screen — third wizard step where the designer selects the pre-Job-Won sales-process buffer (site measure + job check time) to add to the estimate.
 
-Spec: @context/features/scheduling-wizard-materials-spec.md
+Spec: @context/features/scheduling-wizard-timeline-ui.md
 
 ## Status
 
 <!-- Not Started|In Progress|Completed -->
 
-Completed
+In Progress
 
 ## Goals
 
 <!-- Goals & requirements -->
 
-- Build the Materials screen (wizard step 2) per the spec and `scheduling-wizard-materials-ui.JPG`.
-- Dynamically render the material options from `config.json` `materialModifiers`.
-- Selecting a material adds its `addedWeeks` to the running lead-time estimate.
-- Selected materials should be visually highlighted so the designer can see what's chosen.
-- The persistent bottom summary bar must continue to display and update "Materials: N selected" and the current estimate.
+- Build the Timeline screen (wizard step 3) per the spec and `scheduling-wizard-timeline-ui.JPG`.
+- Dynamically render buffer options from `config.json` `preJobWonBuffer`.
+- Single-select cards (like the Materials cards) with the chosen option highlighted in the gold/tan brand color.
+- Selected buffer feeds into the running lead-time estimate via `previewLeadTimeWeeks`.
+- Persistent bottom summary bar continues to update with the current estimate.
 
 ## Notes
 
 <!-- Any extra notes -->
 
-- Multi-select behavior — designers can pick zero or more materials.
-- Materials flagged `requiresApproval` should surface an approval indicator (consistent with the $80K approval pattern from step 1).
-- Reuse the existing wizard shell (header + cog, 4-step indicator, persistent summary bar) from the Project Details screen.
+- `preJobWonBuffer` currently exposes `minWeeks`, `maxWeeks`, and `defaultWeeks` — confirm whether to render those three as fixed card options or extend the schema to a `bufferOptions[]` array (closer to how `materialModifiers` works).
+- Reuse the existing wizard shell (header + cog, 4-step indicator, persistent summary bar) and card visual treatment from `MaterialsStep`.
+- Default the selection to `preJobWonBuffer.defaultWeeks` on first load so the running estimate stays accurate before the user interacts.
 
 ## History
 

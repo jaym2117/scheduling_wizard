@@ -28,7 +28,31 @@ export const DEFAULT_CONFIG: SchedulingConfig = {
       requiresApproval: true,
     },
   ],
-  preJobWonBuffer: { minWeeks: 1, maxWeeks: 2, defaultWeeks: 2 },
+  preJobWonBuffer: {
+    defaultWeeks: 2,
+    options: [
+      {
+        weeks: 1,
+        label: "1 Week",
+        description: "Standard projects with straightforward site conditions",
+      },
+      {
+        weeks: 2,
+        label: "2 Weeks",
+        description: "Recommended default for most projects",
+      },
+      {
+        weeks: 3,
+        label: "3 Weeks",
+        description: "Complex site conditions or large scope",
+      },
+      {
+        weeks: 4,
+        label: "4+ Weeks",
+        description: "Major projects requiring extended prep",
+      },
+    ],
+  },
   capacityAdjustment: 0,
   approvalTriggers: {
     rushJobRequiresApproval: true,

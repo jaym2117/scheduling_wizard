@@ -54,6 +54,11 @@ export function useWizardState() {
     setStepIndex((i) => Math.max(i - 1, 0));
   }, []);
 
+  const reset = useCallback(() => {
+    setData(INITIAL_DATA);
+    setStepIndex(0);
+  }, []);
+
   return {
     steps: WIZARD_STEPS,
     stepIndex,
@@ -62,6 +67,7 @@ export function useWizardState() {
     setField,
     goNext,
     goBack,
+    reset,
     canGoBack: stepIndex > 0,
     isLastStep: stepIndex === WIZARD_STEPS.length - 1,
   };

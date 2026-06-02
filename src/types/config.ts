@@ -41,10 +41,9 @@ export interface ConfigMeta {
 
 export interface SchedulingConfig {
   meta: ConfigMeta;
-  baseLeadTimes: Record<ProjectType, number>; // in weeks
+  baseLeadTimes: Record<ProjectType, number>; // in weeks (includes capacity factor)
   materialModifiers: MaterialModifier[];
   sizeThresholds: SizeThreshold[];
   preJobWonBuffer: PreJobWonBuffer;
-  capacityAdjustment: number;
   approvalTriggers: ApprovalTriggers;
 }

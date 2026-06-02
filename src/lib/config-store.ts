@@ -53,7 +53,6 @@ export const DEFAULT_CONFIG: SchedulingConfig = {
       },
     ],
   },
-  capacityAdjustment: 0,
   approvalTriggers: {
     rushJobRequiresApproval: true,
     shorterThanStandardRequiresApproval: true,

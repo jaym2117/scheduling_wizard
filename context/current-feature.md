@@ -10,7 +10,7 @@ Spec: @context/features/scheduling-wizard-admin-spec.md
 
 <!-- Not Started|In Progress|Completed -->
 
-In Progress
+Completed
 
 ## Goals
 
@@ -52,3 +52,4 @@ In Progress
 - Built Materials wizard screen (step 2): 2-column card grid rendered dynamically from `config.json` materialModifiers, toggle-to-select with gold/tan highlight, per-card description + added-weeks badge + approval pill, live "added time" header and running estimate via the persistent summary bar; added `description` field to MaterialModifier and refined labels to match the screenshot — on branch `feature/materials`, merged to `main`
 - Built Timeline wizard screen (step 3): single-select Pre-Job Won buffer cards rendered from `config.json` `preJobWonBuffer.options` (extended schema with `options[]` of `{ weeks, label, description }`, dropped unused `minWeeks`/`maxWeeks`), cream-bg + thicker primary border highlight, Rush Job toggle, and "What happens after Job Won?" info panel; buffer feeds into `previewLeadTimeWeeks` so the running estimate reflects the chosen buffer — on branch `feature/timeline`, merged to `main`
 - Built Results wizard screen (step 4): Job Folder Summary header, three breakdown cards (Base / Materials / Pre-Job Won Buffer), three date cards (Contract Sign / Handoff / Estimated Install with the Handoff card highlighted), and a Total Lead Time card with breakdown text; added `calculateInstallDate` to `src/lib/calculation.ts` returning the full breakdown + approval reasons (size threshold, material `requiresApproval`, rush job); removed `capacityAdjustment` from the schema/calc per spec (folded into base lead times); added Start Over (wizard reset), Copy Summary (clipboard), and Export PDF (dynamic-import `html2canvas-pro` + `jspdf`, captures only the results section) action buttons — on branch `feature/results`, merged to `main`
+- Built Admin page (`/admin`): password-gated editor for every dynamic field in `config.json` — base lead times per segment, material modifiers (add/remove/edit), size thresholds, Pre-Job Won buffer (default + options), and approval triggers. Auth is a single `ADMIN_PASSWORD` env var + HTTP-only cookie; helpers live in `src/lib/admin-auth.ts` (`server-only`), form actions in `src/actions/admin-auth.ts`. Save action (`src/actions/config.ts`) writes via `writeSchedulingConfig` (atomic temp-file + rename) and auto-bumps `meta.version` + `meta.lastUpdated`. Cog icon in `WizardHeader` routes to `/admin`, admin page has "Back to wizard" link — on branch `feature/admin`, merged to `main`
